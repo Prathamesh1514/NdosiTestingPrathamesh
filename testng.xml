@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE suite SYSTEM "http://testng.org/testng-1.0.dtd">
+<suite name="All Test Suite">
+
+    <listeners>
+        <listener class-name="ExtentReports.Listener"></listener>
+    </listeners>
+    <test verbose="2" preserve-order="true" name="C:/Users/prathamesh.khulpe/OneDrive - Nihilent Limited/Desktop/Projects/NdosiTestingPrathamesh">
+        <classes>
+            <class name="Tests.NdosiTests">
+<!--                <methods>-->
+<!--                    <include name="verifyHomePageIsDisplayedTests"/>-->
+<!--                    <include name="clickLearningMaterialTests"/>-->
+<!--                    <include name="verifyLoginPageIsDisplayedTests"/>-->
+<!--                    <include name="enterEmailAddressTests"/>-->
+<!--                    <include name="enterPasswordTests"/>-->
+<!--                    <include name="clickLoginTests"/>-->
+<!--                    <include name="verifyUserIsLoggedInTests"/>-->
+<!--                </methods>-->
+            </class>
+        </classes>
+    </test>
+</suite>
