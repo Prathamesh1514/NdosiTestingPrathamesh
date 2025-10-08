@@ -1,16 +1,16 @@
 package Tests;
 
+import Pages.DeviceSelectionPage;
+import org.testng.Assert;
 import org.testng.annotations.AfterTest;
 import org.testng.annotations.Test;
-
-import java.io.IOException;
 
 import static Utils.FakeDataGenerator.generateRandomEmail;
 
 public class NdosiTests extends Base {
 
     @Test
-    public void verifyHomePageIsDisplayedTests()  {
+    public void verifyHomePageIsDisplayedTests() {
         homePage.verifyHomePageIsDisplayed();
         takesScreenshots.takesSnapShot(driver, "Home Page");
     }
@@ -84,8 +84,8 @@ public class NdosiTests extends Base {
     @Test(dependsOnMethods = "verifyLoginPageIsDisplayedTests")
     public void enterUsernameLoginTests() {
 
-        loginPage.enterEmailAddress("prathamesh1@gmail.com");
-        //  loginPage.handleUserNameAlert();
+        loginPage.enterEmailAddress("prathamesh11@gmail.com");
+
         takesScreenshots.takesSnapShot(driver, "Handles UserName Alert");
 
     }
@@ -93,6 +93,7 @@ public class NdosiTests extends Base {
     @Test(dependsOnMethods = "enterUsernameLoginTests")
     public void enterPasswordLoginTests() {
         loginPage.enterPassword("password123");
+
     }
 
     @Test(dependsOnMethods = "enterPasswordLoginTests")
@@ -128,7 +129,12 @@ public class NdosiTests extends Base {
         takesScreenshots.takesSnapShot(driver, "Assessment Inventory Form");
     }
 
+
+
+
     @Test(dependsOnMethods = "verifyAssessmentInventoryForm")
+
+
     public void fillInventoryForm() {
         inventoryForm.selectDeviceType("Phone");
         takesScreenshots.takesSnapShot(driver, "Selects Device Type");
@@ -214,16 +220,19 @@ public class NdosiTests extends Base {
         reviewPage.reviewCart();
         takesScreenshots.takesSnapShot(driver, "Clicks on Review Cart");
     }
+
     @Test(dependsOnMethods = "reviewCart")
     public void confirmCart() {
         reviewPage.confirmCart();
         takesScreenshots.takesSnapShot(driver, "Clicks on Confirm Cart");
     }
+
     @Test(dependsOnMethods = "confirmCart")
     public void setConfirmCartButton_xpath() {
         reviewPage.setConfirmCartButton_xpath();
         takesScreenshots.takesSnapShot(driver, "Clicks on Close Button");
     }
+
     @AfterTest
     public void closeBrowser() {
         driver.quit();
