@@ -45,7 +45,20 @@ public class ReviewPage {
    @FindBy(xpath = "//*[@id=\"purchase-success-toast\"]/div[1]/button")
     WebElement closeButton_xpath;
 
+   @FindBy(xpath = "//*[@id=\"view-history-btn\"]")
+   WebElement viewHistoryButton_xpath;
+
+   @FindBy(id="view-invoice-INV-1760081075181")
+    WebElement viewButton_xpath;
+
+    //*[@id="download-invoice-INV-1760081075181"]
+
+   @FindBy(xpath ="//*[@id=\"download-invoice-INV-1760081075181\"]")
+   WebElement getSaveDocument_xpath;
+
+
     public void selectionOFshippingMethod() {
+        new WebDriverWait(driver, Duration.ofSeconds(20)).until(visibilityOf(expressShipping_xpath));
         expressShipping_xpath.click();
     }
 
@@ -93,5 +106,21 @@ public class ReviewPage {
     {
         new WebDriverWait(driver, Duration.ofSeconds(20)).until(visibilityOf(closeButton_xpath));
         closeButton_xpath.isDisplayed();
+    }
+    public void viewHistory()
+    {
+        new WebDriverWait(driver, Duration.ofSeconds(20)).until(visibilityOf(viewHistoryButton_xpath));
+        viewHistoryButton_xpath.click();
+    }
+    public void clickOnView()
+    {
+        new WebDriverWait(driver, Duration.ofSeconds(20)).until(visibilityOf(viewButton_xpath));
+        viewButton_xpath.click();
+    }
+
+    public void clickOnSave()
+    {
+        new WebDriverWait(driver, Duration.ofSeconds(20)).until(visibilityOf(getSaveDocument_xpath));
+        getSaveDocument_xpath.click();
     }
 }

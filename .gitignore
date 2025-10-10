@@ -14,6 +14,7 @@ target/
 
 .idea/
 
+.screenshots/
 ### Eclipse ###
 .apt_generated
 .classpath
